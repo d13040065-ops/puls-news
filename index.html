@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ПУЛЬС - Современный новостной портал с актуальными новостями из мира технологий, науки, культуры и спорта">
+    <meta name="keywords" content="новости, технологии, наука, культура, спорт">
+    <title>ПУЛЬС — Новостной портал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --accent-primary: #ff3366;
+            --accent-secondary: #00ffaa;
+            --text-primary: #ffffff;
+            --text-muted: #999999;
+            --border: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 51, 102, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 170, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .live-stats {
+            background: linear-gradient(90deg, rgba(255, 51, 102, 0.1), rgba(0, 255, 170, 0.1));
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            animation: slideDown 0.6s ease 0.2s backwards;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .stat-icon {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .hero {
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        .featured-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255, 51, 102, 0.3);
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .featured-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .featured-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--accent-primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .featured-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .featured-excerpt {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .views-count {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .views-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .secondary-featured {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .secondary-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .secondary-card:hover {
+            transform: translateX(8px);
+            background: #222;
+        }
+
+        .secondary-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .secondary-content {
+            padding: 1.5rem;
+        }
+
+        .secondary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+
+        .trending-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease 0.5s backwards;
+        }
+
+        .trending-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .trending-icon {
+            color: var(--accent-primary);
+            font-size: 1.8rem;
+        }
+
+        .trending-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .trending-tag {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trending-tag:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .news-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.2);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .news-card:hover .news-title {
+            color: var(--accent-primary);
+        }
+
+        .news-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .news-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 0.8rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 51, 102, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .action-btn.active {
+            background: rgba(255, 51, 102, 0.2);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .load-more {
+            display: block;
+            margin: 3rem auto;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--accent-primary), #ff5588);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3);
+        }
+
+        .load-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 51, 102, 0.4);
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, var(--accent-primary), #ff5588);
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--accent-primary);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 5rem;
+            background: var(--bg-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .featured-title {
+                font-size: 1.8rem;
+            }
+
+            .stats-container {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .newsletter {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="live-stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-icon"></div>
+                    <div>
+                        <span class="stat-value" id="onlineUsers">0</span>
+                        <span class="stat-label"> онлайн</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div>
+                        <span class="stat-value" id="todayViews">0</span>
+                        <span class="stat-label"> просмотров сегодня</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div>
+                        <span class="stat-value" id="totalVisitors">0</span>
+                        <span class="stat-label"> всего посетителей</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ПУЛЬС</div>
+                <nav>
+                    <a href="#world">Мир</a>
+                    <a href="#tech">Технологии</a>
+                    <a href="#business">Бизнес</a>
+                    <a href="#culture">Культура</a>
+                    <a href="#science">Наука</a>
+                    <a href="#sport">Спорт</a>
+                </nav>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Поиск новостей...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200" alt="Главная новость">
+                        <div class="featured-content">
+                            <span class="category-badge">Технологии</span>
+                            <h2 class="featured-title">Искусственный интеллект меняет будущее медицины</h2>
+                            <p class="featured-excerpt">Новые разработки в области ИИ позволяют диагностировать заболевания с точностью до 95%, открывая новую эру персонализированной медицины.</p>
+                            <div class="meta">
+                                <span>2 часа назад</span>
+                                <span>•</span>
+                                <span>Александр Петров</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>12.4K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="secondary-featured">
+                        <div class="secondary-card">
+                            <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?w=800" alt="Новость">
+                            <div class="secondary-content">
+                                <span class="category-badge" style="background: var(--accent-secondary); color: #000;">Наука</span>
+                                <h3 class="secondary-title">Ученые обнаружили новую планету в обитаемой зоне</h3>
+                                <div class="meta">
+                                    <span>4 часа назад</span>
+                                    <span>•</span>
+                                    <div class="views-count">
+                                        <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span>8.2K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-card">
+                            <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=800" alt="Новость">
+                            <div class="secondary-content">
+                                <span class="category-badge">Экономика</span>
+                                <h3 class="secondary-title">Рынок электромобилей достиг исторического максимума</h3>
+                                <div class="meta">
+                                    <span>6 часов назад</span>
+                                    <span>•</span>
+                                    <div class="views-count">
+                                        <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span>6.7K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="trending-section">
+                    <h3 class="trending-title">
+                        <span class="trending-icon">🔥</span>
+                        Популярные темы
+                    </h3>
+                    <div class="trending-tags">
+                        <div class="trending-tag">#ИскусственныйИнтеллект</div>
+                        <div class="trending-tag">#КосмическиеИсследования</div>
+                        <div class="trending-tag">#ЗеленаяЭнергетика</div>
+                        <div class="trending-tag">#Биотехнологии</div>
+                        <div class="trending-tag">#КвантовыеКомпьютеры</div>
+                        <div class="trending-tag">#ИзменениеКлимата</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech">
+            <div class="container">
+                <h2 class="section-title">Последние новости</h2>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge" style="background: #667eea;">Культура</span>
+                            <h3 class="news-title">Новая выставка современного искусства открылась в Москве</h3>
+                            <p class="news-excerpt">Коллекция включает работы более 50 художников из разных стран мира.</p>
+                            <div class="meta">
+                                <span>8 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>3.2K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">127</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge" style="background: #f093fb;">Спорт</span>
+                            <h3 class="news-title">Рекордные результаты на чемпионате мира по легкой атлетике</h3>
+                            <p class="news-excerpt">Спортсмены установили три новых мировых рекорда в первый день соревнований.</p>
+                            <div class="meta">
+                                <span>10 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>5.8K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">243</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge">Технологии</span>
+                            <h3 class="news-title">Квантовые компьютеры становятся доступнее для бизнеса</h3>
+                            <p class="news-excerpt">Крупные tech-компании представили облачные сервисы квантовых вычислений.</p>
+                            <div class="meta">
+                                <span>12 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>7.1K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">189</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge" style="background: var(--accent-secondary); color: #000;">Наука</span>
+                            <h3 class="news-title">Прорыв в лечении болезни Альцгеймера</h3>
+                            <p class="news-excerpt">Новый препарат показал эффективность в замедлении прогрессирования заболевания.</p>
+                            <div class="meta">
+                                <span>14 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>9.3K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">412</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge" style="background: #667eea;">Культура</span>
+                            <h3 class="news-title">Известный режиссер готовит премьеру нового фильма</h3>
+                            <p class="news-excerpt">Картина будет представлена на престижном кинофестивале в следующем месяце.</p>
+                            <div class="meta">
+                                <span>16 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>4.6K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">156</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600" alt="Новость">
+                        <div class="news-content">
+                            <span class="category-badge">Экономика</span>
+                            <h3 class="news-title">Инвестиции в зеленую энергетику достигли рекорда</h3>
+                            <p class="news-excerpt">Мировые инвестиции в возобновляемые источники энергии превысили $500 млрд.</p>
+                            <div class="meta">
+                                <span>18 часов назад</span>
+                                <span>•</span>
+                                <div class="views-count">
+                                    <svg class="views-icon" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>6.4K</span>
+                                </div>
+                            </div>
+                            <div class="news-actions">
+                                <button class="action-btn" onclick="toggleLike(this)">
+                                    <span>♥</span>
+                                    <span class="like-count">298</span>
+                                </button>
+                                <button class="action-btn" onclick="toggleBookmark(this)">
+                                    <span>🔖</span>
+                                    <span>Сохранить</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="load-more" onclick="loadMoreNews()">Загрузить еще новости</button>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="newsletter">
+                    <h3>Подпишитесь на рассылку</h3>
+                    <p>Получайте самые важные новости прямо на вашу почту</p>
+                    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                        <input type="email" class="newsletter-input" placeholder="Введите ваш email" required>
+                        <button type="submit" class="newsletter-btn">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>О нас</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О проекте</a></li>
+                        <li><a href="#">Редакция</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Разделы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Мир</a></li>
+                        <li><a href="#">Технологии</a></li>
+                        <li><a href="#">Бизнес</a></li>
+                        <li><a href="#">Культура</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Сервисы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">RSS</a></li>
+                        <li><a href="#">Мобильная версия</a></li>
+                        <li><a href="#">Подписка</a></li>
+                        <li><a href="#">Реклама</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Правовая информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Пользовательское соглашение</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Использование материалов</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ПУЛЬС. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let userId = localStorage.getItem('userId');
+        if (!userId) {
+            userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('userId', userId);
+        }
+
+        let sessionId = 'session_' + Date.now();
+        let lastActivity = Date.now();
+        const ACTIVITY_TIMEOUT = 5 * 60 * 1000;
+
+        async function initializeVisitor() {
+            try {
+                await registerUser();
+                await updateAllCounters();
+                setInterval(updateActivity, 3000);
+                setInterval(updateAllCounters, 5000);
+                document.addEventListener('mousemove', trackActivity);
+                document.addEventListener('click', trackActivity);
+                document.addEventListener('scroll', trackActivity);
+                window.addEventListener('beforeunload', removeUser);
+            } catch (error) {
+                console.error('Ошибка инициализации:', error);
+            }
+        }
+
+        async function registerUser() {
+            try {
+                const now = Date.now();
+                await window.storage.set(`online:${userId}`, JSON.stringify({
+                    sessionId,
+                    timestamp: now
+                }), true);
+                
+                let totalData = await window.storage.get('total_visitors', true);
+                let total = totalData ? parseInt(totalData.value) : 0;
+                await window.storage.set('total_visitors', (total + 1).toString(), true);
+                
+                const today = new Date().toISOString().split('T')[0];
+                let todayData = await window.storage.get(`views:${today}`, true);
+                let todayViews = todayData ? parseInt(todayData.value) : 0;
+                await window.storage.set(`views:${today}`, (todayViews + 1).toString(), true);
+            } catch (error) {
+                console.error('Ошибка регистрации пользователя:', error);
+            }
+        }
+
+        async function updateActivity() {
+            try {
+                const now = Date.now();
+                await window.storage.set(`online:${userId}`, JSON.stringify({
+                    sessionId,
+                    timestamp: now
+                }), true);
+                await cleanupInactiveUsers();
+            } catch (error) {
+                console.error('Ошибка обновления активности:', error);
+            }
+        }
+
+        async function cleanupInactiveUsers() {
+            try {
+                const now = Date.now();
+                const keys = await window.storage.list('online:', true);
+                if (keys && keys.keys) {
+                    for (const key of keys.keys) {
+                        try {
+                            const data = await window.storage.get(key, true);
+                            if (data) {
+                                const userData = JSON.parse(data.value);
+                                if (now - userData.timestamp > ACTIVITY_TIMEOUT) {
+                                    await window.storage.delete(key, true);
+                                }
+                            }
+                        } catch (e) {}
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка очистки неактивных пользователей:', error);
+            }
+        }
+
+        async function updateAllCounters() {
+            try {
+                const keys = await window.storage.list('online:', true);
+                const onlineCount = keys && keys.keys ? keys.keys.length : 0;
+                
+                const today = new Date().toISOString().split('T')[0];
+                const todayData = await window.storage.get(`views:${today}`, true);
+                const todayViews = todayData ? parseInt(todayData.value) : 0;
+                
+                const totalData = await window.storage.get('total_visitors', true);
+                const totalVisitors = totalData ? parseInt(totalData.value) : 0;
+                
+                document.getElementById('onlineUsers').textContent = onlineCount.toLocaleString('ru-RU');
+                document.getElementById('todayViews').textContent = todayViews.toLocaleString('ru-RU');
+                document.getElementById('totalVisitors').textContent = totalVisitors.toLocaleString('ru-RU');
+            } catch (error) {
+                console.error('Ошибка обновления счётчиков:', error);
+            }
+        }
+
+        function trackActivity() {
+            lastActivity = Date.now();
+        }
+
+        async function removeUser() {
+            try {
+                await window.storage.delete(`online:${userId}`, true);
+            } catch (error) {
+                console.error('Ошибка удаления пользователя:', error);
+            }
+        }
+
+        function toggleLike(button) {
+            button.classList.toggle('active');
+            const likeCount = button.querySelector('.like-count');
+            let count = parseInt(likeCount.textContent);
+            if (button.classList.contains('active')) {
+                count++;
+            } else {
+                count--;
+            }
+            likeCount.textContent = count;
+        }
+
+        function toggleBookmark(button) {
+            button.classList.toggle('active');
+            const text = button.querySelector('span:last-child');
+            if (button.classList.contains('active')) {
+                text.textContent = 'Сохранено';
+            } else {
+                text.textContent = 'Сохранить';
+            }
+        }
+
+        function loadMoreNews() {
+            alert('Загрузка дополнительных новостей... (демо-версия)');
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Спасибо за подписку! Письмо отправлено на ${email}`);
+            event.target.reset();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const query = e.target.value.toLowerCase();
+                    if (query.length > 2) {
+                        console.log('Поиск:', query);
+                    }
+                });
+            }
+
+            document.querySelectorAll('.trending-tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const topic = this.textContent;
+                    console.log('Выбрана тема:', topic);
+                });
+            });
+        });
+
+        window.addEventListener('load', initializeVisitor);
+    </script>
+</body>
+</html>
